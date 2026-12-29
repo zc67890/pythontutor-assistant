@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" class="art" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="海岛上的灯塔照亮远处的小船">
+<defs><linearGradient id="sky" x2=".85" y2=".65"><stop stop-color="#ebe4ff"/><stop offset=".52" stop-color="#f7def8"/><stop offset="1" stop-color="#ffdfb5"/></linearGradient><linearGradient id="fade"><stop stop-color="#ebe4ff"/><stop offset=".28" stop-color="#ebe4ff" stop-opacity=".26"/><stop offset=".6" stop-color="#ebe4ff" stop-opacity="0"/></linearGradient><linearGradient id="beam"><stop stop-color="#fefbe9" stop-opacity="0"/><stop offset="1" stop-color="#fefbe9" stop-opacity=".9"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0H640V280H0Z"/><circle cx="491" cy="122" r="88" fill="#ffd19a"/>
+<g fill="#fefcfb" opacity=".86"><path d="M166 88h104q-2-13-28-12-19-28-49-1-20-1-27 13M508 83h135q-17-18-45-13-23-27-55-4-23 0-35 17M277 123h72q-5-10-22-9-20-15-34 1-7-1-16 8"/></g>
+<path fill="#c2b5f5" d="M0 200Q180 119 274 185Q318 138 360 166Q429 117 504 169Q610 96 650 125V228H0Z"/>
+<path fill="#aa99ec" d="M0 195H650V280H0Z"/><path fill="#6e56cf" d="M0 241Q140 213 300 250T650 226V285H0Z"/>
+<g stroke="#fff7ed" stroke-linecap="round" stroke-width="2" opacity=".8"><path d="M84 201h109m10 0h74m66 0h93m-165 12h54m-88 6h24m70 3h47m-246 7h99m56 9h44m-191 4h65m75 23h72m-15-16h52m-168 1h29m396-44h67"/></g>
+<path d="M330 202l25-4-7 8h-14z" fill="#2f265f"/><path d="M342 175l-13 21h13Z" fill="#fefbe9"/><path fill="#f5ae73" d="M344 181v15l10-1Z"/>
+<path d="M285 280l61-23 40-4 20-31 42-17 51-2 14-22 61 0 66-32v131Z" fill="#6550b9"/>
+<path d="M284 280l80-17 42-21 11-21 41-12 45-1 33-12 47 3 61-27v-21l-75 21-83 2-76 27-28 34-52 11Z" fill="#deade3"/>
+<path d="M322 280l81-31 29-28 46-7 57 0 56-22 49-3v91Z" fill="#2f265f"/>
+<path d="M480 187Q560 194 515 206T543 228Q613 249 546 280H469Q573 243 503 229T489 206Q536 193 458 190Z" fill="#ffc182"/>
+<path d="M128 40l334 41v16L130 174Z" fill="url(#beam)"/>
+<g fill="#6550b9"><path d="M535 186l17-65 17 65M558 184l22-100 20 100M581 175l17-58 15 58M601 192l26-127 24 127M371 240l17-72 17 64M392 218l16-79 13 70"/></g>
+<path d="M442 184l9-87h31l11 87Z" fill="#fff7ed"/><path d="M446 142l39-19 3 21-44 20Zm5-42h32l1 10-36 18Z" fill="#ec9455"/><path d="M466 185V99h16l11 86Z" fill="#582d1d" opacity=".17"/>
+<path d="M437 186h61v6h-61ZM442 96h49v6h-49ZM449 75l17-16 18 16Z" fill="#2f265f"/><path d="M453 76h27v20h-27z" stroke="#2f265f" stroke-width="4" fill="#ffd19a"/><path d="M466 61V49m-25 49V87h50v11m-25-23v21" fill="none" stroke="#2f265f" stroke-width="2.5"/>
+<path fill="#2f265f" d="M459 186v-15a7 7 0 1 1 14 0v15M463 129v-9h6v9Z"/>
+<g stroke="#6550b9" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M304 64q10 1 14 9 3-8 15-10m8-17q7 0 11 7 3-7 12-7m-87 67q5 0 9 6 2-6 9-7"/></g><path fill="url(#fade)" d="M0 0H640V280H0Z"/></svg>

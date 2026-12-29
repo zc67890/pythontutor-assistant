@@ -1,0 +1,221 @@
+/* Scoped to the tutor and project conversations. Other pages keep their theme. */
+.stMain:has(.mentor-chat-header) {
+    --chat-width: 1280px;
+    --chat-gutter: var(--gutter);
+}
+/* Streamlit inserts a flexible spacer between main content and the pinned input. */
+.block-container:has(.mentor-chat-header) + div:not(.stBottom) {flex: none}
+.block-container:has(.mentor-chat-header) {
+    max-width: var(--chat-width);
+    padding: 0 var(--chat-gutter) 0;
+    display: flex; flex-direction: column; flex: 1 1 0; min-height: 320px;
+}
+.block-container:has(.mentor-chat-header) > [data-testid="stVerticalBlock"] {
+    gap: 0!important; min-height: 0;
+}
+.block-container:has(.mentor-chat-header) > [data-testid="stVerticalBlock"] > :has(> .st-key-mentor-messages) {
+    flex: 1 1 0; height: auto; min-height: 130px;
+}
+.st-key-mentor-toolbar, .st-key-mentor-actions {
+    padding: 10px 16px; background: var(--glass); border: 1px solid var(--mentor-border);
+}
+.st-key-mentor-toolbar {border-radius: 16px 16px 0 0; flex-wrap: nowrap}
+.st-key-mentor-toolbar button {min-height: 40px; border-radius: 8px}
+.st-key-mentor-toolbar [data-testid="stPopover"] button {white-space: nowrap}
+.st-key-mentor-actions {border-bottom: none; padding-bottom: 0}
+.mentor-chat-header {display: flex; align-items: center; gap: 12px}
+.mentor-chat-header h2 {font-size: 16px; margin: 0; padding: 0; color: var(--mentor-ink)}
+.mentor-chat-header p {font-size: 13px; color: var(--mentor-muted); margin: 3px 0 0; line-height: 1.4}
+.mentor-chat-icon {
+    display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 42px;
+    border-radius: 8px; background: var(--lilac); color: var(--violet-ink); font: 700 16px/1 var(--mono);
+}
+.st-key-mentor-messages {
+    background: var(--white-a4); border-inline: 1px solid var(--mentor-border);
+    padding: 20px 18px; height: auto; min-height: 0;
+    scrollbar-width: thin; scrollbar-color: var(--violet-7) transparent;
+    scroll-padding-bottom: 12px; overscroll-behavior: contain;
+}
+.st-key-mentor-messages [data-testid="stChatMessage"] {
+    background: transparent; border: 0; border-radius: 0; padding: 4px 0;
+    gap: 10px; align-items: flex-start; justify-content: flex-start !important;
+    width: 100%; box-sizing: border-box;
+}
+.st-key-mentor-messages [data-testid="stChatMessageContent"] {
+    position: relative; flex: 0 1 auto; width: fit-content; max-width: min(82%,720px); height: auto;
+    min-width: 0; background: var(--glass); border: 1px solid var(--white-a9); border-radius: 16px;
+    padding: 15px 18px; margin: 0 !important; color: var(--mentor-ink); overflow-wrap: anywhere;
+    backdrop-filter:var(--frost); -webkit-backdrop-filter:var(--frost);
+}
+.st-key-mentor-messages [data-testid="stChatMessageContent"] > [data-testid="stVerticalBlock"] {
+    height: auto !important; flex: none; gap: 8px;
+}
+.st-key-mentor-messages [data-testid="stChatMessageContent"] {display: block; min-height: min-content}
+.st-key-mentor-messages [data-testid="stChatMessageContent"] [data-testid="stMarkdownContainer"] p {margin-block: 0 8px}
+.st-key-mentor-messages [data-testid="stChatMessageContent"] [data-testid="stMarkdownContainer"] p:last-child {margin-bottom: 0}
+.mentor-chat-time {text-align: center; color: var(--mentor-muted); font-size: 13px; line-height: 20px}
+.st-key-mentor-messages [data-testid="stChatMessage"]:has([aria-label="Chat message from user"]) {
+    flex-direction: row-reverse; justify-content: flex-start !important;
+}
+.st-key-mentor-messages [aria-label="Chat message from user"] {
+    background: linear-gradient(var(--orange-a3),var(--orange-a3)), var(--glass); border-color: var(--white-a9);
+    border-radius: 16px;
+}
+.st-key-mentor-messages [data-testid^="stChatMessageAvatar"] {
+    border-radius: 8px; width: 34px; height: 34px; flex: 0 0 34px;
+    background: var(--lilac); color: var(--violet-ink);
+}
+.st-key-mentor-messages [data-testid^="stChatMessageAvatar"] span {color: inherit}
+.st-key-mentor-messages [data-testid="stChatMessage"]:has([aria-label="Chat message from user"]) [data-testid^="stChatMessageAvatar"] {background: var(--violet-12)}
+.st-key-mentor-messages [data-testid="stMarkdownContainer"] {margin-bottom: 0}
+.st-key-mentor-messages [data-testid="stMarkdownContainer"] p {line-height: 1.65}
+.st-key-mentor-messages [data-testid="stText"] {white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit}
+.st-key-mentor-messages [data-testid="stChatMessageContent"] [data-testid="stExpander"] details {border: none}
+.st-key-mentor-messages [data-testid="stChatMessageContent"] [data-testid="stExpander"] summary {padding: 0; color: var(--violet-ink)}
+.st-key-mentor-messages [data-testid="stMarkdownContainer"] pre,
+.st-key-mentor-messages [data-testid="stCode"],
+.st-key-mentor-messages table {max-width: 100%; overflow-x: auto}
+.st-key-mentor-actions {gap: 8px !important}
+.st-key-mentor-actions button {font-size: 13px; border-radius: 16px; min-height: 36px}
+.stMain:has(.mentor-chat-header) [data-testid="stBottomBlockContainer"] {
+    max-width: var(--chat-width); padding: 0 var(--chat-gutter) max(12px, env(safe-area-inset-bottom));
+}
+.stMain:has(.mentor-chat-header) [data-testid="stChatInput"] {
+    padding: 10px 16px 14px; background: var(--glass); border: 1px solid var(--mentor-border);
+    border-top: none; border-radius: 0 0 16px 16px;
+}
+.stMain:has(.mentor-chat-header) [data-testid="stChatInput"] > div {background: var(--glass); border-radius: 8px}
+.stMain:has(.mentor-chat-header) [data-testid="stChatInput"]:focus-within > div {border-color: var(--mentor-accent); box-shadow: 0 0 0 1px var(--mentor-accent)}
+.stMain:has(.mentor-chat-header) [data-testid="stChatInput"] textarea {font-size: 16px}
+.stMain:has(.mentor-chat-header) [data-testid="stChatInputSubmitButton"] {
+    color: var(--mentor-ink); background: var(--apricot); border-radius: 4px; width: 58px;
+}
+.stMain:has(.mentor-chat-header) [data-testid="stChatInputSubmitButton"]:disabled {background: var(--mauve-4); color: var(--mentor-muted)}
+.stMain:has(.mentor-chat-header) [data-testid="stChatInputSubmitButton"] svg {display: none}
+.stMain:has(.mentor-chat-header) [data-testid="stChatInputSubmitButton"]::after {content: "发送"; font-size: 13px; white-space: nowrap}
+.st-key-mentor-messages [data-testid="stMarkdownContainer"] p,
+.st-key-mentor-messages [data-testid="stText"] {color: var(--mentor-ink)}
+.st-key-mentor-messages [data-testid="stCaptionContainer"] p {color: var(--mentor-muted)}
+@media (max-width: 768px) {
+    .stMain:has(.mentor-chat-header) {--chat-gutter: 6px}
+    .st-key-mentor-toolbar, .st-key-mentor-actions {padding-inline: 8px; gap: 5px}
+    .st-key-mentor-actions button p {font-size: 13px}
+    .stMain:has(.mentor-chat-header) [data-testid="stChatInput"] {padding: 8px}
+    .mentor-chat-header {gap: 8px}
+    .mentor-chat-header h2 {font-size: 16px}
+    .mentor-chat-header p {font-size: 13px}
+    .mentor-chat-icon {width: 34px; height: 34px; flex-basis: 34px; border-radius: 8px}
+    .st-key-mentor-messages {
+        padding: 14px 10px;
+    }
+    .st-key-mentor-messages [data-testid="stChatMessageContent"] {
+        max-width: calc(100% - 46px); padding: 10px 12px; margin: 0 !important;
+    }
+    .st-key-mentor-messages [data-testid^="stChatMessageAvatar"] {
+        width: 28px; height: 28px; flex-basis: 28px; border-radius: 4px;
+    }
+    .st-key-mentor-messages [data-testid="stChatMessage"] {gap: 8px}
+}
+
+
+.stMain:has(.mentor-chat-header) .mentor-top{margin-bottom:20px}
+.stMain:has(.mentor-chat-header) .st-key-mentor-toolbar{padding:15px 18px;border-radius:16px 16px 0 0}
+.stApp .st-key-mentor-actions button{min-height:38px;border-radius:4px;padding-inline:14px}
+.stApp .st-key-mentor-toolbar button{min-height:40px}
+.stMain:has(.mentor-chat-header) [data-testid=stChatInput] > div{border:1px solid var(--mentor-border);padding:5px}
+.st-key-mentor-messages [data-testid=stChatMessage]:has([aria-label="Chat message from user"]) [data-testid^=stChatMessageAvatar]{background:var(--orange-3);color:var(--orange-12)}
+.st-key-mentor-messages [data-testid^=stChatMessageAvatar],.mentor-chat-icon{background:var(--lilac);color:var(--violet-ink)}
+.stApp .st-key-clear-tutor-chat-visible button{color:var(--violet-ink);border:0;padding-inline:6px}
+.st-key-mentor-rail{display:none}
+@media(min-width:1190px){
+ .stMain:has(.st-key-mentor-rail){--rail:clamp(265px,22vw,320px)}
+ .stMain:has(.st-key-mentor-rail) .block-container>.stVerticalBlock{position:relative}
+ .stMain:has(.st-key-mentor-rail) .block-container>.stVerticalBlock>:has(>.st-key-mentor-rail){
+   position:absolute;right:0;top:84px;width:var(--rail);max-height:calc(100dvh - 104px);overflow:auto;scrollbar-width:thin}
+ .stMain:has(.st-key-mentor-rail) .block-container>.stVerticalBlock>:has(>:is(.st-key-mentor-toolbar,.st-key-mentor-messages,.st-key-mentor-actions)){
+   width:calc(100% - var(--rail) - 22px)}
+ .stMain:has(.st-key-mentor-rail) [data-testid=stBottomBlockContainer]{padding-right:calc(var(--rail) + var(--chat-gutter) + 22px)}
+ .st-key-mentor-rail{display:flex}
+ .stApp .st-key-panel-thread button{background:var(--lilac);color:var(--violet-ink);border-color:transparent}
+ .stApp .st-key-panel-mentor-links button{justify-content:flex-start;gap:12px;min-height:48px}
+ .stApp .st-key-panel-mentor-links button span{color:var(--mentor-accent)}
+}
+@media(max-width:768px){
+ .stMain:has(.mentor-chat-header) .mentor-top{margin:0 -6px 8px}
+ .stMain:has(.mentor-chat-header) .st-key-mentor-toolbar{padding:10px 8px;flex-wrap:wrap}
+ .stApp .st-key-mentor-actions{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+ .stApp .st-key-mentor-actions>div{flex-shrink:0}
+ .stApp .st-key-mentor-actions button{white-space:nowrap;font-size:13px;padding-inline:10px}
+ .stApp .st-key-mentor-toolbar button{padding-inline:6px}
+ .st-key-mentor-toolbar .mentor-chat-icon{display:none}
+}
+/* Concentric radii: 16 / 8 / 4, with insets including the 1px borders. */
+.stMain:has(.mentor-chat-header) [data-testid=stChatInput]{padding:8px 7px 7px}
+.stMain:has(.mentor-chat-header) [data-testid=stChatInput]>div{padding:3px;border-radius:8px}
+.stMain:has(.mentor-chat-header) [data-testid=stChatInputSubmitButton]{margin:0;align-self:stretch}
+.stApp .st-key-mentor-toolbar .mentor-chat-header h2{font-size:16px!important;font-weight:700}
+.stApp .st-key-mentor-toolbar .mentor-chat-header p{font-size:13px}
+.mentor-empty{max-width:25em;margin:clamp(22px,10vh,105px) auto 0;text-align:center;
+ color:var(--mentor-muted);font-size:16px;line-height:1.8;text-wrap:balance}
+.stApp .st-key-mentor-messages [data-testid=stChatMessageContent]:has([data-testid=stCode]){padding:7px}
+.st-key-mentor-messages [data-testid=stChatMessageContent]:has([data-testid=stCode]) [data-testid=stText]{padding:4px 8px}
+.stApp .st-key-mentor-messages [data-testid=stCode] pre,
+.stApp .st-key-mentor-messages [data-testid=stText]{
+ max-height:min(36dvh,360px);overflow:auto;scrollbar-width:thin}
+.stApp .st-key-mentor-messages [data-testid=stCode] pre{
+ white-space:pre!important;overscroll-behavior-x:contain;scrollbar-color:var(--mauve-8) var(--mauve-12)}
+.stApp .st-key-mentor-messages [data-testid=stCode] code{white-space:pre!important}
+.stApp .st-key-mentor-actions button p,.stApp .st-key-mentor-toolbar button p{font-size:13px!important}
+@media(max-width:768px){
+ .stApp .st-key-mentor-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 7px 0;gap:6px!important}
+ .stApp .st-key-mentor-actions>div,.stApp .st-key-mentor-actions :is(.stButton,[data-testid=stPopover],button){width:100%!important;min-width:0}
+ .stApp .st-key-mentor-actions button{min-height:44px;padding-inline:4px}
+ .stApp .st-key-mentor-actions button p{white-space:normal}
+ .stApp .st-key-mentor-messages [data-testid=stCode] pre{max-height:min(30dvh,280px);padding:12px}
+ .stApp .st-key-mentor-toolbar{gap:4px!important}
+ .st-key-mentor-toolbar [data-testid=stPopover] button,.stApp .st-key-clear-tutor-chat-visible button{padding-inline:4px}
+ .stApp .st-key-mentor-messages [data-testid=stChatMessageContent]{max-width:calc(100% - 38px)}
+}
+@media(max-height:550px),(max-width:980px) and (orientation:landscape){
+ .stApp .st-key-mentor-actions{display:flex;flex-wrap:nowrap}
+ .stApp .st-key-mentor-actions>div{width:auto!important}
+}
+html.keyboard-open .st-key-mentor-actions{display:flex;flex-wrap:nowrap}
+html.keyboard-open .st-key-mentor-actions>div{width:auto!important}
+
+/* On compact screens the same course and navigation controls follow the thread. */
+.st-key-mentor-rail>div:has(.mentor-rail-toggle){display:none}
+@media(max-width:1189px){
+ .stApp .st-key-mentor-rail{display:flex;gap:8px;max-height:34dvh;overflow-y:auto;scrollbar-width:thin;
+   background:var(--glass);border-inline:1px solid var(--mentor-border);padding:0 7px}
+ .st-key-mentor-rail>div:has(.mentor-rail-toggle){display:block;position:sticky;top:0;z-index:2}
+ .mentor-rail-toggle{width:100%;height:44px;font:600 13px var(--chinese);border:none;cursor:pointer;
+   background:transparent;color:var(--violet-ink)}
+ .mentor-rail-toggle::after{content:"";display:inline-block;width:6px;height:6px;border-bottom:1.5px solid;
+   border-right:1.5px solid;transform:translate(10px,-3px) rotate(45deg)}
+ .mentor-rail-toggle[aria-expanded=true]{background:var(--violet-2);border-radius:8px}
+ .mentor-rail-toggle[aria-expanded=true]::after{transform:translate(10px,1px) rotate(225deg)}
+ .st-key-mentor-rail:not(:has([aria-expanded=true].mentor-rail-toggle))>div:not(:has(.mentor-rail-toggle)){display:none}
+ .stApp .st-key-mentor-rail :is(.st-key-panel-thread,.st-key-panel-mentor-links){padding:12px;border-radius:8px;gap:8px}
+ .stApp .st-key-mentor-rail>div{flex-shrink:0}
+ .stApp .st-key-mentor-rail .stElementContainer:has(>[data-testid=stHeading]){display:none}
+ .stApp .st-key-mentor-actions:has(>div:only-child)>div{grid-column:1/-1}
+ .stMain:has(.mentor-chat-header) [data-testid=stChatInput]{padding-top:0}
+}
+@media(max-width:768px){
+ .stApp .st-key-tutor-identity h2{display:none}
+ .stApp .st-key-tutor-identity p{margin:0}
+ .stMain:has(.mentor-chat-header) .st-key-mentor-toolbar{padding:7px;align-items:center}
+ .stApp .st-key-mentor-toolbar button{border-radius:8px;min-height:44px}
+ .stApp .st-key-mentor-toolbar .st-key-clear-tutor-chat-visible button{background:transparent}
+ .stApp .st-key-mentor-rail{scroll-padding-top:46px}
+}
+@media(max-height:520px){
+ .stApp .st-key-mentor-rail{max-height:26dvh}
+ .stApp .st-key-mentor-rail:not(:has(.mentor-rail-toggle[aria-expanded=true])){display:none}
+}
+html.keyboard-open .stApp .st-key-mentor-rail{display:none}
+
+@media(hover:none),(pointer:coarse){
+ .stApp .st-key-mentor-messages [data-testid=stCode] pre{padding-right:54px}
+}

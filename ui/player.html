@@ -1,0 +1,37 @@
+<div class="lab">
+  <div class="stage">
+    <section class="plot">
+      <header><strong id="title"></strong><span class="sub" id="complexity"></span></header>
+      <div class="row">
+        <select id="watch" aria-label="观察变量" hidden></select>
+        <div id="stats"></div>
+      </div>
+      <div id="scroll" tabindex="0" aria-label="数据图，可左右滚动"><div id="bars"></div></div>
+      <div class="legend"><span>数据</span><span>当前</span><span>已变化</span><span id="done"></span></div>
+      <div id="explain" role="status"></div>
+      <div id="inline"></div>
+      <div class="track"><input id="seek" type="range" min="0" step="1" value="0" aria-label="播放进度"><output id="step"></output></div>
+      <div class="controls">
+        <button id="reset" title="回到开头" aria-label="回到开头"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+        <button id="prev">上一步</button>
+        <button id="play"><svg viewBox="0 0 24 24"><path id="symbol" d="M6 4L19 12L6 20Z"/></svg><b>播放</b></button>
+        <button id="next">下一步</button>
+        <button id="last" title="跳到最后" aria-label="跳到最后"><svg viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM19 5v14"/></svg></button>
+        <select id="speed" aria-label="播放速度">
+          <option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option>
+        </select>
+      </div>
+    </section>
+    <section class="source">
+      <header><strong>Python</strong><span id="line"></span><button id="copy">复制代码</button></header>
+      <div id="code" tabindex="0" aria-label="Python 源代码"></div>
+      <strong>当前变量</strong>
+      <div id="locals"></div>
+      <div id="prediction" hidden>
+        <strong>先猜一猜</strong>
+        <p></p>
+        <details><summary>查看解析</summary><div></div></details>
+      </div>
+    </section>
+  </div>
+</div>

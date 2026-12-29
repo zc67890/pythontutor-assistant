@@ -1,0 +1,110 @@
+/* Glass surfaces use alpha on the fill only. Never lower text opacity. */
+.stApp :is([data-testid=stSidebar],.mentor-top,.st-key-login-hero,.st-key-home-hero,
+ .st-key-mentor-actions,.st-key-mentor-toolbar,[data-testid=stChatInput],
+ .st-key-mobile-bottom-nav,[data-testid=stForm],[data-testid=stMetric]),
+.stApp :is(.st-key-today-card,.st-key-weekly-card,.st-key-mentor-tip,.st-key-login-panel,
+ [class*="st-key-sheet-card-"],.st-key-answer-panel,.st-key-reader-sidebar,
+ [class*="st-key-panel-"]):not(:has(.code-expanded)){
+ -webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)
+}
+.stApp :is(.st-key-login-panel,.st-key-panel-lesson,.st-key-panel-editor,.st-key-panel-output,
+ .st-key-panel-coding,.st-key-panel-build-preview,.st-key-panel-target,.st-key-panel-memory){
+ border-radius:16px!important
+}
+.stApp :is(.st-key-login-hero,.st-key-home-hero){border:1px solid var(--white-a9)}
+.stApp .mentor-top{background:var(--white-a7)}
+.stApp .mentor-top small{border-radius:4px}
+.stApp .st-key-login-panel [data-testid=stForm]{background:transparent;backdrop-filter:none}
+.stApp :is(.st-key-today-card,.st-key-weekly-card,.st-key-mentor-tip,.st-key-reader-sidebar,
+ .st-key-answer-panel,[class*="st-key-panel-"],[class*="st-key-sheet-card-"]){
+ box-shadow:none;transition:translate 250ms ease-out,box-shadow 250ms ease-out
+}
+.stApp :is(h1,h2,h3,h4,p,label,small,[data-testid=stText],.stMarkdown,.stHtml,[data-baseweb=select],button,input){
+ font-family:var(--chinese)
+}
+.stApp :is(pre,code,kbd,[data-testid=stCode] span,.st-key-build-editor textarea,
+ .st-key-reader-work textarea,[class*="st-key-mobile-code-"] textarea){font-family:var(--mono)}
+.stApp :is(.stMarkdown p,.stMarkdown li,.stMarkdown blockquote,[data-testid=stText],.py-lesson-head .goal,.case-pitch){
+ max-width:min(38em,720px);line-height:1.85;overflow-wrap:anywhere
+}
+.stApp :is(.st-key-reader-notes,.st-key-mentor-messages [data-testid=stMarkdownContainer]){max-width:720px}
+.stApp .stMarkdown blockquote{border:0;padding:0;color:var(--mauve-11)}
+.stApp .stMarkdown :not(pre)>code{background:var(--lilac);color:var(--violet-12);border-radius:4px}
+.stApp [data-testid=stSidebar] [class*="st-key-rail-"] button{
+ background:transparent;color:var(--mauve-12);border-radius:8px
+}
+.stApp [data-testid=stSidebar] [class*="st-key-rail-"] button[kind=primary]{
+ color:var(--violet-12);background:var(--violet-a5);font-weight:650
+}
+.stApp .mentor-group{color:var(--mauve-11)}
+.stApp .mentor-stats b{font-weight:650}
+.stApp :is(.st-key-panel-lesson,.st-key-reader-notes){gap:20px}
+.stApp [data-testid=stExpander] details{border-radius:8px}
+.stApp [data-testid=stExpander] details[open]{background:var(--glass)}
+.stApp :is([data-testid=stButtonGroup] button,.mentor-jump,[data-baseweb=input],
+ [data-baseweb=textarea],[data-baseweb=select]>div,.code-tools button){border-radius:4px}
+.stApp :is([data-baseweb=input],[data-baseweb=textarea],[data-baseweb=select])>div{background-color:var(--glass)}
+.stApp textarea{background-color:transparent}
+.stApp .st-key-build-editor [data-baseweb=textarea]>div{background-color:transparent}
+.stApp [data-testid=stProgressBarTrack]{background:var(--violet-a4)!important}
+.stApp [data-testid=stProgressBarTrack]>div{background:var(--mentor-accent)!important}
+.stApp [data-testid=stAlert] [role=alert]{border:0;border-radius:8px}
+.stApp [data-testid=stCode] pre{line-height:1.75}
+.stApp .st-key-mentor-messages [data-testid=stChatMessageContent] p{line-height:1.85}
+.stApp [class*="st-key-sheet-card-"] [role=radiogroup] label{border-radius:4px;background-color:var(--white-a5)}
+.stApp [class*="st-key-sheet-card-"] [role=radiogroup] label:has(input:checked){
+ border-color:var(--mentor-accent);background:var(--lilac)
+}
+.stApp button:not(:disabled){transition:scale 250ms ease-out,background-color 250ms ease-out}
+.stApp button:not(:disabled):active{scale:.98}
+@media(hover:hover) and (pointer:fine){
+ .stApp :is(.st-key-today-card,.st-key-weekly-card,.st-key-mentor-tip,.st-key-panel-thread,
+ .st-key-panel-mentor-links,[class*="st-key-panel-case-"],[class*="st-key-panel-route-"],
+ [class*="st-key-sheet-card-"]):hover:not(:has(.code-expanded)){
+   translate:0 -2px;box-shadow:0 9px 24px var(--mauve-a4)
+ }
+ .stApp [data-testid=stCode] button{opacity:0;transition:opacity 250ms ease-out}
+ .stApp [data-testid=stCode]:is(:hover,:focus-within) button{opacity:1}
+}
+@media(max-width:980px){
+ .stApp .st-key-sheet-controls{backdrop-filter:var(--frost);-webkit-backdrop-filter:var(--frost)}
+ .stApp .mentor-top{background:var(--white-a9)}
+ .stApp .st-key-mentor-messages [data-testid=stChatMessageContent] p{line-height:1.75}
+ .stApp [data-testid=stSidebar]{background:var(--white-a10)}
+}
+@media(min-width:981px){
+ .stApp :is(.st-key-login-panel,.st-key-panel-lesson){padding:28px!important}
+ .stApp .mentor-heading p{margin-top:7px}
+ .stApp .hero-title h2{margin:16px 0 10px}
+}
+.loading-words{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--mauve-12);min-height:28px}
+.loading-words i{width:10px;height:10px;background:var(--mentor-accent);border-radius:50%;
+ animation:mentor-breathe 1.8s ease-in-out infinite}
+.loading-words span{display:inline-block;white-space:nowrap;overflow:hidden;
+ animation:mentor-type 1s steps(var(--chars),end) both}
+@keyframes mentor-breathe{0%,100%{opacity:.55;box-shadow:0 0 0 0 var(--violet-a5)}50%{opacity:1;box-shadow:0 0 0 5px var(--violet-a4)}}
+@keyframes mentor-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media(prefers-reduced-motion:reduce){
+ .loading-words :is(i,span){animation:none}
+ .stApp button:active,.stApp .stVerticalBlock:hover{scale:none!important;translate:none!important}
+}
+@supports not (backdrop-filter:blur(20px)){
+ :root{--glass:var(--white-a11)}
+}
+
+/* The copy action is always discoverable without a hover device. */
+@media(hover:none),(pointer:coarse){
+ .stApp [data-testid=stCode]>div:has([data-testid=stElementToolbarButton]),
+ .stApp [data-testid=stCode] :is([data-testid=stElementToolbar],button){opacity:1!important;visibility:visible}
+ .stApp [data-testid=stCode]>div:has([data-testid=stElementToolbarButton])>div{
+    background:var(--mauve-11);padding:0;border-radius:4px}
+ .stApp [data-testid=stCode] button{min-width:36px;min-height:36px}
+ .stApp [data-testid=stCode] pre{padding-right:54px}
+}
+.stApp .stMarkdown [data-testid=stCaptionContainer] p{font-size:13px;line-height:1.65}
+.stApp [data-testid=stCaptionContainer] p{font-size:13px!important;font-weight:400}
+.stApp .mentor-heading h1{font-weight:800}
+.stApp .st-key-mentor-messages [data-testid=stText]{color:var(--mentor-ink)}
+@media(min-width:981px){
+ .stApp .st-key-mentor-messages [data-testid=stChatMessageContent]{max-width:min(88%,720px)}
+}
